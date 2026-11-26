@@ -1,0 +1,485 @@
+/* ================================
+   MAIN GRID
+================================ */
+
+.contact-footer {
+  width: 100%;
+  display: grid;
+  grid-template-columns: clamp(220px, min(25vw, calc((100dvh - 32px) * 726 / 1080)), 360px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+  color: #e9e4da;
+  font-family: var(--font-body), Arial, sans-serif;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+}
+
+.contact-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cf-visual,
+.cf-card,
+.cf-gallery,
+.cf-legal {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ================================
+   LEFT VISUAL
+================================ */
+
+.cf-visual {
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+  aspect-ratio: 726 / 1080;
+  aspect-ratio: 726 / 1080;
+  overflow: hidden;
+  border-radius: 18px;
+  background: transparent;
+}
+
+/* Image contenue dans le bloc */
+.cf-visual__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Overlay léger pour préserver la lisibilité de l'affiche */
+.cf-visual__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.14),
+    transparent 24%
+  );
+  pointer-events: none;
+}
+
+.cf-visual__title {
+  position: absolute;
+  left: 55px;
+  bottom: 55px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(70px, 8vw, 115px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.cf-visual__title span {
+  display: block;
+}
+
+/* ================================
+   RIGHT GRID
+================================ */
+
+.cf-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(260px, 1fr) minmax(260px, 1fr) 60px;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ================================
+   OPENING
+================================ */
+
+.cf-opening {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 24px;
+}
+
+.cf-card {
+  background: transparent;
+}
+
+.cf-card__title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 1.9vw, 26px);
+  line-height: 1.1;
+  color: #f4f1ea;
+}
+
+/* Opening hours */
+.cf-opening__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cf-opening__row {
+  display: grid;
+  grid-template-columns: 66px minmax(10px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #f4f1ea;
+}
+
+.cf-opening__dots {
+  height: 1px;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.28);
+}
+
+/* ================================
+   GALLERY 2x2
+================================ */
+
+.cf-gallery {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+}
+
+.cf-gallery__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.cf-gallery__item img {
+  object-fit: cover;
+}
+
+/* ================================
+   MAP
+================================ */
+
+.cf-map {
+  grid-column: 1;
+  grid-row: 2;
+  min-height: 240px;
+}
+
+.cf-map iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  border: 0;
+  filter: grayscale(1) invert(0.9) contrast(0.85);
+}
+
+/* ================================
+   CONTACT
+================================ */
+
+.cf-contact {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 24px;
+}
+
+.cf-contact__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.cf-contact__row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  font-size: 13px;
+  color: #f4f1ea;
+}
+
+.cf-contact__label {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: rgba(244, 241, 234, 0.78);
+}
+
+.cf-contact__value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 6px;
+}
+
+.cf-contact__row>a {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.cf-contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ================================
+   LEGAL
+================================ */
+
+.cf-legal {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+  padding: 0 24px;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  color: rgba(244, 241, 234, 0.85);
+}
+
+.cf-legal__links {
+  display: flex;
+  gap: 24px;
+}
+
+@media (max-height: 760px) and (min-width: 1101px) {
+  .contact-footer {
+    grid-template-columns: clamp(220px, min(25vw, calc((100dvh - 24px) * 726 / 1080)), 360px) minmax(0, 1fr);
+    min-height: 100dvh;
+    grid-template-columns: clamp(280px, calc((100dvh - 24px) * 726 / 1080), 440px) minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .cf-visual {
+    min-height: 0;
+    max-height: calc(100dvh - 24px);
+  }
+
+  .cf-right {
+    min-height: calc(100dvh - 24px);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 52px;
+    gap: 12px;
+  }
+
+  .cf-opening,
+  .cf-contact {
+    padding: 18px 20px;
+  }
+
+  .cf-opening__list {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .cf-contact__list {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .cf-map {
+    min-height: 0;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 1100px) {
+  .contact-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-visual {
+    width: min(100%, 340px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin-inline: auto;
+    aspect-ratio: 726 / 1080;
+    background: transparent;
+  }
+
+  .cf-right {
+    grid-template-rows: minmax(260px, auto) minmax(260px, auto) 60px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 700px) {
+  .contact-footer {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .cf-visual {
+    width: min(100%, 260px);
+    height: auto;
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .cf-visual__title {
+    left: 24px;
+    bottom: 35px;
+    font-size: clamp(56px, 15vw, 96px);
+  }
+
+  .cf-right {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(230px, auto) minmax(230px, auto) 54px;
+    gap: 10px;
+  }
+
+  .cf-opening {
+    padding: 18px 12px;
+  }
+
+  .cf-opening__list {
+    gap: 11px;
+    margin-top: 18px;
+  }
+
+  .cf-opening__row {
+    font-size: 12px;
+    grid-template-columns: 60px minmax(6px, 1fr) auto;
+    gap: 6px;
+  }
+
+  .cf-card__title {
+    font-size: 20px;
+  }
+
+  .cf-gallery {
+    gap: 8px;
+  }
+
+  .cf-gallery__item {
+    border-radius: 10px;
+  }
+
+  .cf-map,
+  .cf-contact {
+    grid-row: 2;
+  }
+
+  .cf-map {
+    min-height: 220px;
+  }
+
+  .cf-contact {
+    padding: 18px 12px;
+  }
+
+  .cf-contact__list {
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .cf-contact__row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .cf-contact__value,
+  .cf-contact__row>a,
+  .cf-contact__socials {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .cf-legal {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 0 14px;
+    gap: 12px;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+
+  .cf-legal__links {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .cf-right {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .cf-opening,
+  .cf-gallery,
+  .cf-map,
+  .cf-contact,
+  .cf-legal {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cf-gallery {
+    min-height: 240px;
+  }
+
+  .cf-map {
+    min-height: 190px;
+  }
+
+  .cf-contact__row {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .cf-contact__value,
+  .cf-contact__row>a,
+  .cf-contact__socials {
+    align-items: flex-end;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .cf-legal {
+    min-height: 48px;
+    padding: 10px 14px;
+  }
+}
